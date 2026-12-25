@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10th Excellent students — Class 3-Year Memories</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            gulab: {
+              50: '#fff5f7',
+              100: '#ffe3e8',
+              200: '#ffc7d2',
+              300: '#ff9bb0',
+              400: '#f56284',
+              500: '#dc355e',
+              600: '#b81d46',
+              700: '#8f1335',
+              800: '#6b0f29',
+              900: '#4a0c1f',
+            },
+            slateink: {
+              600: '#334155',
+              700: '#1e293b',
+              800: '#0f172a',
+            },
+            paper: {
+              50: '#fdfaf6',
+              100: '#f8f2e8',
+              200: '#efe5d6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Subtle notebook ruled-line texture for the memories & header accents */
+    .notebook-bg {
+      background-color: #fdfaf6;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(220, 53, 94, 0.08) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(245, 98, 132, 0.08) 0%, transparent 35%),
+        linear-gradient(to bottom, rgba(143, 19, 53, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 32px;
+    }
+    .line-margin {
+      border-left: 3px solid rgba(220, 53, 94, 0.25);
+    }
+    /* Custom scrollbar for chat and modals */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f8f2e8; }
+    ::-webkit-scrollbar-thumb { background: #e2c9cf; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #dc355e; }
+  </style>
+</head>
+<body class="notebook-bg text-gulab-900 font-sans min-h-screen flex flex-col selection:bg-gulab-200 selection:text-gulab-900">
+
+  <!-- Top Utility Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-paper-50/95 border-b border-gulab-200/70">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gulab-600 text-white text-lg shadow-sm">🎓</span>
+        <div>
+          <div class="text-sm font-display font-bold text-gulab-900 leading-tight">10th Excellent students</div>
+          <div id="storage-status" class="text-[11px] text-slateink-600 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>
+            <span>Local Class Storage • Zero Bots</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+        <!-- Board Exam Countdown Pill -->
+        <div id="board-countdown" class="px-3 py-1.5 rounded-full bg-gulab-100 border border-gulab-300/80 text-gulab-800 text-xs font-semibold flex items-center gap-1.5 shadow-xs">
+          <span>📚</span>
+          <span id="countdown-text">Board Exams: Calculating...</span>
+        </div>
+
+        <!-- Backup Export / Import -->
+        <button id="export-json-btn" type="button" class="px-2.5 py-1.5 rounded-full bg-white hover:bg-paper-100 border border-gulab-200 text-xs font-semibold text-slateink-700 transition cursor-pointer" title="Export JSON Backup">
+          Export JSON
+        </button>
+        <label class="px-2.5 py-1.5 rounded-full bg-white hover:bg-paper-100 border border-gulab-200 text-xs font-semibold text-slateink-700 transition cursor-pointer" title="Restore JSON Backup">
+          Import JSON
+          <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" />
+        </label>
+
+        <!-- Profile Switcher Button -->
+        <button id="open-profile-btn" type="button" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white hover:bg-gulab-50 border border-gulab-200 shadow-xs transition cursor-pointer">
+          <span id="header-avatar" class="w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold bg-gulab-600">S</span>
+          <span id="header-profile-label" class="text-xs sm:text-sm font-semibold text-gulab-900 max-w-[140px] truncate">Student</span>
+          <span class="text-[11px] text-gulab-600 font-medium">Switch</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Shayari Banner -->
+  <section class="max-w-6xl w-full mx-auto px-4 pt-6 pb-4">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-gulab-800 via-gulab-700 to-slateink-800 text-white p-6 sm:p-9 shadow-lg border border-gulab-500/40">
+      <div class="absolute -right-10 -top-10 w-52 h-52 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+      <div class="absolute -left-10 -bottom-14 w-60 h-60 rounded-full bg-gulab-300/20 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-medium text-gulab-50 mb-3">
+          <span>🎓</span>
+          <span>10th Excellent students • 3-Year Class Archive</span>
+        </div>
+
+        <h1 class="font-display text-2xl sm:text-4xl lg:text-[2.6rem] leading-snug sm:leading-tight font-bold whitespace-pre-line drop-shadow-xs">
+Phool hai gulab ka, nasha hai mobile ka...
+
+Are beta padh lo, kuch mahine mein board hai apka!
+        </h1>
+
+        <p class="mt-3.5 text-sm sm:text-base text-gulab-50/95 font-medium">
+          Everyone is requested to share their memories of 3 years together — real photos, videos, mutual stories, and daily class chat.
+        </p>
+
+        <!-- Quick Stats -->
+        <div class="mt-5 flex flex-wrap gap-2.5 text-xs sm:text-sm">
+          <div class="px-3.5 py-1.5 rounded-xl bg-white/15 backdrop-blur-xs border border-white/20">
+            <span class="font-bold" id="stat-media">0</span> Media Posts
+          </div>
+          <div class="px-3.5 py-1.5 rounded-xl bg-white/15 backdrop-blur-xs border border-white/20">
+            <span class="font-bold" id="stat-memories">0</span> Mutual Memories
+          </div>
+          <div class="px-3.5 py-1.5 rounded-xl bg-white/15 backdrop-blur-xs border border-white/20">
+            <span class="font-bold" id="stat-chats">0</span> Daily Messages
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Navigation Tabs -->
+  <nav class="max-w-6xl w-full mx-auto px-4 mt-2 mb-5" aria-label="Main Sections">
+    <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-paper-100 border border-gulab-200/80 shadow-xs">
+      <button data-tab="media" class="tab-btn active-tab py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+        <span>📸</span>
+        <span>Photos &amp; Videos</span>
+      </button>
+      <button data-tab="memories" class="tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+        <span>💌</span>
+        <span>Memories (Mutual)</span>
+      </button>
+      <button data-tab="chat" class="tab-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition cursor-pointer">
+        <span>💬</span>
+        <span>Daily Chat</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="max-w-6xl w-full mx-auto px-4 pb-16 flex-1">
+
+    <!-- SECTION 1: PHOTOS & VIDEOS -->
+    <section id="section-media" class="space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white/85 border border-gulab-200/70 rounded-2xl p-4 shadow-xs">
+        <div class="flex flex-wrap gap-1.5" id="media-filters">
+          <button data-filter="all" class="media-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-gulab-600 text-white cursor-pointer">All</button>
+          <button data-filter="photo" class="media-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-gulab-50 text-gulab-800 hover:bg-gulab-100 cursor-pointer">Photos</button>
+          <button data-filter="video" class="media-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-gulab-50 text-gulab-800 hover:bg-gulab-100 cursor-pointer">Videos</button>
+          <button data-filter="Classroom" class="media-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-gulab-50 text-gulab-800 hover:bg-gulab-100 cursor-pointer">Classroom</button>
+          <button data-filter="Lab" class="media-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-gulab-50 text-gulab-800 hover:bg-gulab-100 cursor-pointer">Lab</button>
+          <button data-filter="Picnic" class="media-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-gulab-50 text-gulab-800 hover:bg-gulab-100 cursor-pointer">Picnic</button>
+          <button data-filter="Farewell" class="media-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-gulab-50 text-gulab-800 hover:bg-gulab-100 cursor-pointer">Farewell</button>
+          <button data-filter="Events" class="media-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-gulab-50 text-gulab-800 hover:bg-gulab-100 cursor-pointer">Events</button>
+        </div>
+        <button id="open-media-modal-btn" type="button" class="px-4 py-2 rounded-xl bg-gulab-600 hover:bg-gulab-700 text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>➕</span>
+          <span>Upload Photo / Video</span>
+        </button>
+      </div>
+
+      <div id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- SECTION 2: MEMORIES (MUTUAL WALL) -->
+    <section id="section-memories" class="hidden space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white/85 border border-gulab-200/70 rounded-2xl p-4 shadow-xs">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="font-display text-lg font-bold text-gulab-900">Mutual Memories Wall</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slateink-800 text-white">⇄ Shared Both Ways: Everyone sees everyone's memories</span>
+          </div>
+          <p class="text-xs text-slateink-600">Exchange 3-year memories across 8th, 9th, and 10th grades.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl bg-paper-100 p-1 border border-gulab-200/70" id="memory-filters">
+            <button data-mfilter="all" class="mfilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-gulab-600 text-white cursor-pointer">All</button>
+            <button data-mfilter="mine" class="mfilter-btn px-3 py-1 rounded-lg text-xs font-semibold text-gulab-800 hover:bg-gulab-100 cursor-pointer">Mine</button>
+            <button data-mfilter="classmates" class="mfilter-btn px-3 py-1 rounded-lg text-xs font-semibold text-gulab-800 hover:bg-gulab-100 cursor-pointer">Classmates</button>
+          </div>
+          <button id="open-memory-modal-btn" type="button" class="px-4 py-2 rounded-xl bg-gulab-600 hover:bg-gulab-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+            ✍️ Add Memory
+          </button>
+        </div>
+      </div>
+
+      <div id="memories-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- SECTION 3: DAILY CHAT -->
+    <section id="section-chat" class="hidden">
+      <div class="bg-white/95 border border-gulab-200/80 rounded-3xl shadow-sm overflow-hidden flex flex-col h-[72vh] min-h-[520px]">
+        <!-- Chat Header -->
+        <div class="px-5 py-3.5 bg-paper-100 border-b border-gulab-200/70 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-display font-bold text-gulab-900 flex items-center gap-2">
+              <span>Daily Class Chat</span>
+              <span class="px-2 py-0.5 text-[11px] font-sans rounded-full bg-slateink-800 text-white font-semibold">Public • Readable &amp; Reviewable by All</span>
+            </div>
+            <div class="text-xs text-slateink-600">Real classmates only — zero bots, zero auto-replies.</div>
+          </div>
+          <button id="open-review-chat-btn" type="button" class="px-3.5 py-1.5 rounded-xl bg-slateink-800 hover:bg-slateink-700 text-white text-xs font-semibold transition cursor-pointer">
+            📋 Review All Chat
+          </button>
+        </div>
+
+        <!-- Search & Sender Filter Bar -->
+        <div class="px-4 py-2.5 bg-gulab-50/70 border-b border-gulab-200/60 flex flex-wrap items-center gap-2">
+          <input id="chat-search" type="search" placeholder="Search messages..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl bg-white border border-gulab-200 text-xs focus:outline-none focus:ring-2 focus:ring-gulab-400" />
+          <select id="chat-sender-filter" class="px-3 py-1.5 rounded-xl bg-white border border-gulab-200 text-xs text-slateink-700">
+            <option value="">All Senders</option>
+          </select>
+        </div>
+
+        <!-- Messages List -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5 notebook-bg"></div>
+
+        <!-- Reply Preview Bar -->
+        <div id="reply-preview" class="hidden px-4 py-2 bg-gulab-50 border-t border-gulab-200 flex items-center justify-between text-xs">
+          <div class="truncate">
+            <span class="font-semibold text-gulab-700">Replying to <span id="reply-author"></span>:</span>
+            <span id="reply-text" class="text-gulab-900/80 ml-1"></span>
+          </div>
+          <button id="cancel-reply-btn" type="button" class="text-gulab-700 hover:text-gulab-900 font-bold ml-3 cursor-pointer">✕</button>
+        </div>
+
+        <!-- Composer -->
+        <form id="chat-form" class="p-3 bg-white border-t border-gulab-200/70 flex items-center gap-2">
+          <input id="chat-input" type="text" required placeholder="Write a public message for 10th Excellent students..." class="flex-1 px-4 py-2.5 rounded-xl bg-paper-50 border border-gulab-200 text-sm focus:outline-none focus:ring-2 focus:ring-gulab-400" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gulab-600 hover:bg-gulab-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer">Send</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: PROFILE -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-gulab-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-bold text-gulab-900">Classmate Profile</h3>
+        <button data-close="profile-modal" class="text-gulab-700 hover:text-gulab-900 font-bold cursor-pointer">✕</button>
+      </div>
+      <form id="profile-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-gulab-800 mb-1">Your Display Name</label>
+          <input id="profile-name" type="text" required placeholder="e.g. Aarav Sharma" class="w-full px-3.5 py-2 rounded-xl border border-gulab-200 text-sm focus:outline-none focus:ring-2 focus:ring-gulab-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gulab-800 mb-1">Roll No. / Section (optional)</label>
+          <input id="profile-nick" type="text" placeholder="e.g. Roll 14 • Section A" class="w-full px-3.5 py-2 rounded-xl border border-gulab-200 text-sm focus:outline-none focus:ring-2 focus:ring-gulab-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gulab-800 mb-1.5">Avatar Color</label>
+          <div id="avatar-colors" class="flex gap-2">
+            <button type="button" data-color="#b81d46" class="w-8 h-8 rounded-full bg-[#b81d46] ring-2 ring-offset-2 ring-gulab-900 cursor-pointer"></button>
+            <button type="button" data-color="#1e293b" class="w-8 h-8 rounded-full bg-[#1e293b] cursor-pointer"></button>
+            <button type="button" data-color="#0f766e" class="w-8 h-8 rounded-full bg-[#0f766e] cursor-pointer"></button>
+            <button type="button" data-color="#b45309" class="w-8 h-8 rounded-full bg-[#b45309] cursor-pointer"></button>
+            <button type="button" data-color="#1d4ed8" class="w-8 h-8 rounded-full bg-[#1d4ed8] cursor-pointer"></button>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gulab-600 hover:bg-gulab-700 text-white font-semibold text-sm shadow-sm cursor-pointer">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: UPLOAD PHOTO / VIDEO -->
+  <div id="media-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-xl border border-gulab-200 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-bold text-gulab-900">Upload Photo or Video</h3>
+        <button data-close="media-modal" class="text-gulab-700 hover:text-gulab-900 font-bold cursor-pointer">✕</button>
+      </div>
+      <form id="media-form" class="space-y-3.5">
+        <div id="media-dropzone" class="border-2 border-dashed border-gulab-300 rounded-2xl p-5 text-center bg-paper-50 hover:bg-gulab-50/60 transition cursor-pointer">
+          <div class="text-2xl mb-1">📁</div>
+          <p class="text-xs font-semibold text-gulab-900">Drag &amp; drop a photo (JPG/PNG/WebP) or video (MP4/WebM)</p>
+          <p class="text-[11px] text-slateink-600 mt-0.5">or click to choose from your device</p>
+          <input id="media-file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" class="hidden" />
+          <div id="media-selected-name" class="mt-2 text-xs font-semibold text-gulab-700"></div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gulab-800 mb-1">Category</label>
+          <select id="media-category" class="w-full px-3 py-2 rounded-xl border border-gulab-200 text-sm bg-white">
+            <option value="Classroom">Classroom</option>
+            <option value="Lab">Lab</option>
+            <option value="Picnic">Picnic</option>
+            <option value="Farewell">Farewell</option>
+            <option value="Events">Events</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gulab-800 mb-1">Caption (optional)</label>
+          <textarea id="media-caption" rows="2" placeholder="Add a short note about this moment..." class="w-full px-3.5 py-2 rounded-xl border border-gulab-200 text-sm"></textarea>
+        </div>
+        <div id="media-error" class="hidden text-xs text-gulab-700 bg-gulab-50 border border-gulab-200 rounded-xl px-3 py-2"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gulab-600 hover:bg-gulab-700 text-white font-semibold text-sm shadow-sm cursor-pointer">Publish to Class Gallery</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: WRITE MEMORY -->
+  <div id="memory-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-xl border border-gulab-200 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-bold text-gulab-900">Share a 3-Year Memory</h3>
+        <button data-close="memory-modal" class="text-gulab-700 hover:text-gulab-900 font-bold cursor-pointer">✕</button>
+      </div>
+      <form id="memory-form" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gulab-800 mb-1">Exchange Type</label>
+            <select id="memory-exchange" class="w-full px-3 py-2 rounded-xl border border-gulab-200 text-sm bg-white">
+              <option value="ours">Our Memories</option>
+              <option value="classmates">Classmates' Memories</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gulab-800 mb-1">Grade / Year</label>
+            <select id="memory-grade" class="w-full px-3 py-2 rounded-xl border border-gulab-200 text-sm bg-white">
+              <option value="8th">8th</option>
+              <option value="9th">9th</option>
+              <option value="10th" selected>10th</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gulab-800 mb-1">Memory Text</label>
+          <textarea id="memory-story" rows="4" required placeholder="Write your memory for everyone to read mutually..." class="w-full px-3.5 py-2 rounded-xl border border-gulab-200 text-sm"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gulab-600 hover:bg-gulab-700 text-white font-semibold text-sm shadow-sm cursor-pointer">Post Mutual Memory</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LIGHTBOX -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-slateink-800 text-white rounded-3xl max-w-3xl w-full overflow-hidden border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3 bg-black/40">
+        <div id="lightbox-title" class="text-sm font-semibold truncate"></div>
+        <button data-close="lightbox-modal" class="text-white/80 hover:text-white font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="lightbox-body" class="bg-black flex items-center justify-center max-h-[70vh] overflow-hidden"></div>
+      <div class="p-4 bg-white text-gulab-900 flex items-center justify-between gap-3">
+        <p id="lightbox-caption" class="text-sm font-medium"></p>
+        <button id="lightbox-delete-btn" type="button" class="px-3 py-1.5 rounded-xl bg-gulab-50 hover:bg-gulab-100 text-gulab-800 text-xs font-semibold cursor-pointer">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: REVIEW ALL CHAT -->
+  <div id="review-chat-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-gulab-200 space-y-4 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-xl font-bold text-gulab-900">Review All Daily Chat</h3>
+          <p class="text-xs text-slateink-600">10th Excellent students — Full public log &amp; review summary</p>
+        </div>
+        <button data-close="review-chat-modal" class="text-gulab-700 hover:text-gulab-900 font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="review-summary-stats" class="grid grid-cols-3 gap-2.5 text-center"></div>
+      <div class="flex flex-wrap gap-2">
+        <button id="copy-review-btn" type="button" class="px-3.5 py-2 rounded-xl bg-gulab-600 hover:bg-gulab-700 text-white text-xs font-semibold cursor-pointer">Copy Review Summary</button>
+        <button id="download-txt-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slateink-800 hover:bg-slateink-700 text-white text-xs font-semibold cursor-pointer">Download .TXT</button>
+        <button id="download-json-btn" type="button" class="px-3.5 py-2 rounded-xl bg-paper-100 hover:bg-paper-200 text-gulab-900 border border-gulab-200 text-xs font-semibold cursor-pointer">Download .JSON</button>
+        <span id="review-feedback" class="text-xs font-semibold text-emerald-700 self-center ml-1"></span>
+      </div>
+      <div id="review-log-list" class="flex-1 overflow-y-auto border border-gulab-200/80 rounded-2xl p-4 bg-paper-50 space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Application Logic (Zero Bots, Clean Empty States, LocalStorage + JSON Backup) -->
+  <script type="module">
+    const STORAGE_KEY = 'tenth_excellent_students_v1';
+
+    function updateCountdown() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 1, 15);
+      if (target <= now) target = new Date(now.getFullYear() + 1, 1, 15);
+      const diffDays = Math.max(1, Math.ceil((target - now) / (1000 * 60 * 60 * 24)));
+      const months = Math.floor(diffDays / 30);
+      const el = document.getElementById('countdown-text');
+      el.textContent = months > 0
+        ? `Boards in ~${months}m (${diffDays}d) — Padh lo!`
+        : `Boards in ${diffDays} days — Padh lo!`;
+    }
+    updateCountdown();
+
+    const EMPTY_STATE = {
+      profile: { name: 'Student', nick: '10th Excellent', color: '#b81d46' },
+      media: [],
+      memories: [],
+      chats: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(EMPTY_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          profile: { ...EMPTY_STATE.profile, ...(parsed.profile || {}) },
+          media: Array.isArray(parsed.media) ? parsed.media : [],
+          memories: Array.isArray(parsed.memories) ? parsed.memories : [],
+          chats: Array.isArray(parsed.chats) ? parsed.chats : []
+        };
+      } catch {
+        return structuredClone(EMPTY_STATE);
+      }
+    }
+
+    let state = loadState();
+    let activeMediaFilter = 'all';
+    let activeMemoryFilter = 'all';
+    let activeLightboxId = null;
+    let replyTarget = null;
+    let pendingMediaFile = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Storage limit reached for large media:', err);
+      }
+    }
+
+    const escapeHTML = (s = '') => String(s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+
+    const initials = (name = 'S') => name.trim().split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase() || 'S';
+
+    function formatDateGroup(ts) {
+      const d = new Date(ts);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const yesterday = new Date(today.getTime() - 86400000);
+      const msgDay = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      if (msgDay.getTime() === today.getTime()) return 'Today';
+      if (msgDay.getTime() === yesterday.getTime()) return 'Yesterday';
+      return d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function updateStats() {
+      document.getElementById('stat-media').textContent = state.media.length;
+      document.getElementById('stat-memories').textContent = state.memories.length;
+      document.getElementById('stat-chats').textContent = state.chats.length;
+    }
+
+    function renderProfileHeader() {
+      const { name, nick, color } = state.profile;
+      const avatar = document.getElementById('header-avatar');
+      avatar.textContent = initials(name);
+      avatar.style.backgroundColor = color || '#b81d46';
+      document.getElementById('header-profile-label').textContent = name || 'Student';
+      document.getElementById('profile-name').value = name || '';
+      document.getElementById('profile-nick').value = nick || '';
+    }
+
+    function renderMedia() {
+      const grid = document.getElementById('media-grid');
+      const items = state.media.filter(item => {
+        if (activeMediaFilter === 'all') return true;
+        if (activeMediaFilter === 'photo' || activeMediaFilter === 'video') return item.type === activeMediaFilter;
+        return item.category === activeMediaFilter;
+      });
+
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-14 px-4 bg-white/85 rounded-2xl border border-dashed border-gulab-300 space-y-2">
+            <div class="text-3xl">📸</div>
+            <div class="font-display font-bold text-gulab-900">No photos or videos uploaded yet</div>
+            <p class="text-xs text-slateink-600 max-w-md mx-auto">Upload real classroom, lab, picnic, or farewell photos and videos from your device to start the 10th Excellent students gallery.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <article class="bg-white rounded-2xl border border-gulab-200/80 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+          <div class="relative aspect-[4/3] bg-slateink-800 cursor-pointer group" onclick="window.openLightbox('${item.id}')">
+            ${item.type === 'video'
+              ? `<video src="${escapeHTML(item.url)}" class="w-full h-full object-cover" muted playsinline></video>
+                 <span class="absolute inset-0 flex items-center justify-center bg-black/30 text-white text-3xl">▶</span>`
+              : `<img src="${escapeHTML(item.url)}" alt="${escapeHTML(item.caption || item.category)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />`
+            }
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/95 text-gulab-900">${escapeHTML(item.category)}</span>
+            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-black/65 text-white uppercase">${item.type}</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="w-6 h-6 rounded-full text-white text-[11px] font-bold flex items-center justify-center" style="background:${escapeHTML(item.color || '#b81d46')}">${initials(item.author)}</span>
+                <div class="text-xs leading-tight">
+                  <div class="font-semibold text-gulab-900">${escapeHTML(item.author)}</div>
+                  <div class="text-[11px] text-slateink-600">${escapeHTML(item.nick || '')}</div>
+                </div>
+              </div>
+              <p class="text-sm text-gulab-900/90">${escapeHTML(item.caption || 'Shared with 10th Excellent students')}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-gulab-100 text-xs">
+              <button onclick="window.toggleLikeMedia('${item.id}')" class="px-2.5 py-1 rounded-lg ${item.liked ? 'bg-gulab-600 text-white' : 'bg-gulab-50 text-gulab-900 hover:bg-gulab-100'} font-semibold cursor-pointer">
+                ♥ ${item.likes || 0}
+              </button>
+              <button onclick="window.deleteMedia('${item.id}')" class="px-2.5 py-1 rounded-lg bg-paper-100 hover:bg-gulab-50 text-slateink-700 font-semibold cursor-pointer">Delete</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderMemories() {
+      const container = document.getElementById('memories-list');
+      const me = state.profile.name;
+      const items = state.memories.filter(m => {
+        if (activeMemoryFilter === 'mine') return m.author === me;
+        if (activeMemoryFilter === 'classmates') return m.author !== me;
+        return true;
+      });
+
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-14 px-4 bg-white/85 rounded-2xl border border-dashed border-gulab-300 space-y-2">
+            <div class="text-3xl">💌</div>
+            <div class="font-display font-bold text-gulab-900">No memories here yet</div>
+            <p class="text-xs text-slateink-600 max-w-md mx-auto">Add a mutual 3-year memory from 8th, 9th, or 10th grade so everyone can read and exchange stories.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(m => {
+        const exchangeBadge = m.exchange === 'ours'
+          ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gulab-100 text-gulab-800">Our Memories</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slateink-800 text-white">Classmates\' Memories</span>';
+
+        return `
+          <article class="bg-white rounded-2xl border border-gulab-200/80 p-5 shadow-xs space-y-3 line-margin">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${exchangeBadge}
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-paper-100 text-gulab-800">${escapeHTML(m.grade)} Grade</span>
+              </div>
+              <span class="text-[11px] text-slateink-600 font-medium">⇄ Mutual</span>
+            </div>
+            <p class="text-sm text-gulab-900/95 leading-relaxed">${escapeHTML(m.story)}</p>
+            <div class="pt-2 border-t border-gulab-100 flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full text-white text-[10px] font-bold flex items-center justify-center" style="background:${escapeHTML(m.color || '#b81d46')}">${initials(m.author)}</span>
+                <span class="font-semibold text-gulab-900">${escapeHTML(m.author)}</span>
+              </div>
+              <button onclick="window.deleteMemory('${m.id}')" class="text-slateink-600 hover:text-gulab-700 font-semibold cursor-pointer">Delete</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function syncChatSenderFilter() {
+      const select = document.getElementById('chat-sender-filter');
+      const current = select.value;
+      const senders = [...new Set(state.chats.map(c => c.author))].sort();
+      select.innerHTML = '<option value="">All Senders</option>' + senders.map(s => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join('');
+      select.value = senders.includes(current) ? current : '';
+    }
+
+    function renderChat() {
+      syncChatSenderFilter();
+      const box = document.getElementById('chat-messages');
+      const search = document.getElementById('chat-search').value.trim().toLowerCase();
+      const senderFilter = document.getElementById('chat-sender-filter').value;
+      const me = state.profile.name;
+
+      const filtered = state.chats.filter(c => {
+        if (senderFilter && c.author !== senderFilter) return false;
+        if (search && !c.text.toLowerCase().includes(search) && !c.author.toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = `
+          <div class="text-center py-14 px-4 bg-white/85 rounded-2xl border border-dashed border-gulab-300 space-y-2">
+            <div class="text-3xl">💬</div>
+            <div class="font-display font-bold text-gulab-900">No chat messages yet</div>
+            <p class="text-xs text-slateink-600">Start the public daily thread for 10th Excellent students. Every message is readable and reviewable by all.</p>
+          </div>`;
+        return;
+      }
+
+      let lastGroup = '';
+      const html = [];
+      for (const c of filtered) {
+        const group = formatDateGroup(c.createdAt);
+        if (group !== lastGroup) {
+          lastGroup = group;
+          html.push(`<div class="flex justify-center"><span class="px-3 py-1 rounded-full bg-white border border-gulab-200 text-[11px] font-semibold text-slateink-700 shadow-2xs">${escapeHTML(group)}</span></div>`);
+        }
+        const reviewedBy = Array.isArray(c.reviewedBy) ? c.reviewedBy : [];
+        const isReviewedByMe = reviewedBy.includes(me);
+        const isMe = c.author === me;
+
+        html.push(`
+          <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+            <div class="max-w-[85%] sm:max-w-[70%] rounded-2xl px-4 py-2.5 shadow-xs ${isMe ? 'bg-gulab-600 text-white rounded-br-sm' : 'bg-white border border-gulab-200/80 text-gulab-900 rounded-bl-sm'}">
+              <div class="flex items-center justify-between gap-3 text-[11px] mb-1 ${isMe ? 'text-gulab-100' : 'text-slateink-600'}">
+                <span class="font-bold">${escapeHTML(c.author)}</span>
+                <span>${escapeHTML(c.time)}</span>
+              </div>
+              ${c.replyTo ? `<div class="text-[11px] px-2.5 py-1 rounded-lg mb-1.5 ${isMe ? 'bg-white/15 text-gulab-50' : 'bg-paper-100 text-slateink-700'}">↩ ${escapeHTML(c.replyTo.author)}: ${escapeHTML(c.replyTo.text)}</div>` : ''}
+              <p class="text-sm break-words">${escapeHTML(c.text)}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 mt-1 px-1 text-[11px]">
+              <button onclick="window.setReply('${c.id}')" class="text-gulab-700 hover:underline font-semibold cursor-pointer">Reply</button>
+              <button onclick="window.toggleReviewed('${c.id}')" class="px-2 py-0.5 rounded-full font-semibold cursor-pointer ${isReviewedByMe ? 'bg-emerald-100 text-emerald-800' : 'bg-white border border-gulab-200 text-slateink-700 hover:bg-gulab-50'}">
+                ${isReviewedByMe ? '✓ Reviewed' : 'Mark Reviewed'} (${reviewedBy.length})
+              </button>
+              ${reviewedBy.length ? `<span class="text-slateink-600 truncate max-w-[220px]">Seen by: ${escapeHTML(reviewedBy.join(', '))}</span>` : ''}
+            </div>
+          </div>
+        `);
+      }
+      box.innerHTML = html.join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderAll() {
+      renderProfileHeader();
+      renderMedia();
+      renderMemories();
+      renderChat();
+      updateStats();
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-tab', 'bg-gulab-600', 'text-white'));
+        btn.classList.add('active-tab', 'bg-gulab-600', 'text-white');
+        const target = btn.dataset.tab;
+        ['media', 'memories', 'chat'].forEach(sec => {
+          document.getElementById(`section-${sec}`).classList.toggle('hidden', sec !== target);
+        });
+      });
+    });
+    document.querySelector('.tab-btn.active-tab').classList.add('bg-gulab-600', 'text-white');
+
+    // Filters
+    document.getElementById('media-filters').addEventListener('click', e => {
+      const btn = e.target.closest('.media-filter-btn');
+      if (!btn) return;
+      activeMediaFilter = btn.dataset.filter;
+      document.querySelectorAll('.media-filter-btn').forEach(b => {
+        b.className = 'media-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-gulab-50 text-gulab-800 hover:bg-gulab-100 cursor-pointer';
+      });
+      btn.className = 'media-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-gulab-600 text-white cursor-pointer';
+      renderMedia();
+    });
+
+    document.getElementById('memory-filters').addEventListener('click', e => {
+      const btn = e.target.closest('.mfilter-btn');
+      if (!btn) return;
+      activeMemoryFilter = btn.dataset.mfilter;
+      document.querySelectorAll('.mfilter-btn').forEach(b => {
+        b.className = 'mfilter-btn px-3 py-1 rounded-lg text-xs font-semibold text-gulab-800 hover:bg-gulab-100 cursor-pointer';
+      });
+      btn.className = 'mfilter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-gulab-600 text-white cursor-pointer';
+      renderMemories();
+    });
+
+    document.getElementById('chat-search').addEventListener('input', renderChat);
+    document.getElementById('chat-sender-filter').addEventListener('change', renderChat);
+
+    // Modals
+    const openModal = id => document.getElementById(id).classList.remove('hidden');
+    const closeModal = id => document.getElementById(id).classList.add('hidden');
+    document.getElementById('open-profile-btn').addEventListener('click', () => openModal('profile-modal'));
+    document.getElementById('open-media-modal-btn').addEventListener('click', () => openModal('media-modal'));
+    document.getElementById('open-memory-modal-btn').addEventListener('click', () => openModal('memory-modal'));
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+
+    // Avatar colors
+    document.getElementById('avatar-colors').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-color]');
+      if (!btn) return;
+      state.profile.color = btn.dataset.color;
+      document.querySelectorAll('#avatar-colors button').forEach(b => b.classList.remove('ring-2', 'ring-offset-2', 'ring-gulab-900'));
+      btn.classList.add('ring-2', 'ring-offset-2', 'ring-gulab-900');
+    });
+
+    document.getElementById('profile-form').addEventListener('submit', e => {
+      e.preventDefault();
+      state.profile.name = document.getElementById('profile-name').value.trim() || 'Student';
+      state.profile.nick = document.getElementById('profile-nick').value.trim();
+      saveState();
+      renderAll();
+      closeModal('profile-modal');
+    });
+
+    // Drag & Drop Media Upload
+    const dropzone = document.getElementById('media-dropzone');
+    const fileInput = document.getElementById('media-file');
+    const selectedNameEl = document.getElementById('media-selected-name');
+    const mediaErrorEl = document.getElementById('media-error');
+
+    function handleFileSelection(file) {
+      mediaErrorEl.classList.add('hidden');
+      if (!file) return;
+      const valid = ['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/webm'];
+      if (!valid.includes(file.type)) {
+        mediaErrorEl.textContent = 'Please select a JPG, PNG, WebP photo or MP4, WebM video.';
+        mediaErrorEl.classList.remove('hidden');
+        return;
+      }
+      pendingMediaFile = file;
+      selectedNameEl.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+    }
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => handleFileSelection(fileInput.files[0]));
+    dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('bg-gulab-100/70'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('bg-gulab-100/70'));
+    dropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropzone.classList.remove('bg-gulab-100/70');
+      handleFileSelection(e.dataTransfer.files[0]);
+    });
+
+    function fileToDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('media-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!pendingMediaFile) {
+        mediaErrorEl.textContent = 'Please choose or drop a photo or video file first.';
+        mediaErrorEl.classList.remove('hidden');
+        return;
+      }
+      const url = await fileToDataURL(pendingMediaFile);
+      const isVideo = pendingMediaFile.type.startsWith('video/');
+
+      state.media.unshift({
+        id: 'm_' + Date.now(),
+        type: isVideo ? 'video' : 'photo',
+        category: document.getElementById('media-category').value,
+        url,
+        caption: document.getElementById('media-caption').value.trim(),
+        author: state.profile.name,
+        nick: state.profile.nick,
+        color: state.profile.color,
+        createdAt: Date.now(),
+        likes: 0,
+        liked: false
+      });
+      pendingMediaFile = null;
+      selectedNameEl.textContent = '';
+      saveState();
+      renderMedia();
+      updateStats();
+      e.target.reset();
+      closeModal('media-modal');
+    });
+
+    document.getElementById('memory-form').addEventListener('submit', e => {
+      e.preventDefault();
+      state.memories.unshift({
+        id: 'mem_' + Date.now(),
+        exchange: document.getElementById('memory-exchange').value,
+        grade: document.getElementById('memory-grade').value,
+        story: document.getElementById('memory-story').value.trim(),
+        author: state.profile.name,
+        color: state.profile.color,
+        createdAt: Date.now()
+      });
+      saveState();
+      renderMemories();
+      updateStats();
+      e.target.reset();
+      closeModal('memory-modal');
+    });
+
+    window.toggleLikeMedia = id => {
+      const item = state.media.find(m => m.id === id);
+      if (!item) return;
+      item.liked = !item.liked;
+      item.likes = Math.max(0, (item.likes || 0) + (item.liked ? 1 : -1));
+      saveState();
+      renderMedia();
+    };
+
+    window.deleteMedia = id => {
+      state.media = state.media.filter(m => m.id !== id);
+      saveState();
+      renderMedia();
+      updateStats();
+      if (activeLightboxId === id) closeModal('lightbox-modal');
+    };
+
+    window.deleteMemory = id => {
+      state.memories = state.memories.filter(m => m.id !== id);
+      saveState();
+      renderMemories();
+      updateStats();
+    };
+
+    window.openLightbox = id => {
+      const item = state.media.find(m => m.id === id);
+      if (!item) return;
+      activeLightboxId = id;
+      document.getElementById('lightbox-title').textContent = `${item.author} • ${item.category}`;
+      document.getElementById('lightbox-body').innerHTML = item.type === 'video'
+        ? `<video src="${escapeHTML(item.url)}" controls autoplay class="max-h-[70vh] w-auto"></video>`
+        : `<img src="${escapeHTML(item.url)}" class="max-h-[70vh] w-auto object-contain" />`;
+      document.getElementById('lightbox-caption').textContent = item.caption || 'Shared with 10th Excellent students';
+      document.getElementById('lightbox-delete-btn').onclick = () => window.deleteMedia(item.id);
+      openModal('lightbox-modal');
+    };
+
+    // Chat actions
+    window.setReply = id => {
+      const msg = state.chats.find(c => c.id === id);
+      if (!msg) return;
+      replyTarget = { author: msg.author, text: msg.text.slice(0, 60) };
+      document.getElementById('reply-author').textContent = msg.author;
+      document.getElementById('reply-text').textContent = replyTarget.text;
+      document.getElementById('reply-preview').classList.remove('hidden');
+      document.getElementById('chat-input').focus();
+    };
+
+    document.getElementById('cancel-reply-btn').addEventListener('click', () => {
+      replyTarget = null;
+      document.getElementById('reply-preview').classList.add('hidden');
+    });
+
+    window.toggleReviewed = id => {
+      const msg = state.chats.find(c => c.id === id);
+      if (!msg) return;
+      msg.reviewedBy = Array.isArray(msg.reviewedBy) ? msg.reviewedBy : [];
+      const me = state.profile.name;
+      if (msg.reviewedBy.includes(me)) {
+        msg.reviewedBy = msg.reviewedBy.filter(n => n !== me);
+      } else {
+        msg.reviewedBy.push(me);
+      }
+      saveState();
+      renderChat();
+    };
+
+    document.getElementById('chat-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const now = Date.now();
+      state.chats.push({
+        id: 'c_' + now,
+        author: state.profile.name,
+        color: state.profile.color,
+        text,
+        createdAt: now,
+        time: new Date(now).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        replyTo: replyTarget,
+        reviewedBy: [state.profile.name]
+      });
+      replyTarget = null;
+      document.getElementById('reply-preview').classList.add('hidden');
+      input.value = '';
+      saveState();
+      renderChat();
+      updateStats();
+    });
+
+    // Review All Chat Modal + Export
+    function buildReviewSummaryText() {
+      const contributors = [...new Set(state.chats.map(c => c.author))];
+      const firstDate = state.chats.length ? new Date(state.chats[0].createdAt).toLocaleDateString() : 'N/A';
+      const lastDate = state.chats.length ? new Date(state.chats[state.chats.length - 1].createdAt).toLocaleDateString() : 'N/A';
+      const lines = [
+        '10th Excellent students — Daily Chat Review Summary',
+        `Total Messages: ${state.chats.length}`,
+        `Contributors (${contributors.length}): ${contributors.join(', ') || 'None'}`,
+        `Date Range: ${firstDate} - ${lastDate}`,
+        '----------------------------------------',
+        ...state.chats.map(c => `[${formatDateGroup(c.createdAt)} ${c.time}] ${c.author}: ${c.text} (Reviewed by: ${(c.reviewedBy || []).join(', ') || 'None'})`)
+      ];
+      return lines.join('\n');
+    }
+
+    document.getElementById('open-review-chat-btn').addEventListener('click', () => {
+      const contributors = [...new Set(state.chats.map(c => c.author))];
+      const firstDate = state.chats.length ? new Date(state.chats[0].createdAt).toLocaleDateString() : '—';
+      const lastDate = state.chats.length ? new Date(state.chats[state.chats.length - 1].createdAt).toLocaleDateString() : '—';
+
+      document.getElementById('review-summary-stats').innerHTML = `
+        <div class="p-3 rounded-2xl bg-paper-100 border border-gulab-200"><div class="text-lg font-bold text-gulab-900">${state.chats.length}</div><div class="text-[11px] text-slateink-600">Total Messages</div></div>
+        <div class="p-3 rounded-2xl bg-paper-100 border border-gulab-200"><div class="text-lg font-bold text-gulab-900">${contributors.length}</div><div class="text-[11px] text-slateink-600">Contributors</div></div>
+        <div class="p-3 rounded-2xl bg-paper-100 border border-gulab-200"><div class="text-xs font-bold text-gulab-900 pt-1">${escapeHTML(firstDate)} – ${escapeHTML(lastDate)}</div><div class="text-[11px] text-slateink-600">Date Range</div></div>
+      `;
+
+      document.getElementById('review-log-list').innerHTML = state.chats.length
+        ? state.chats.map(c => `
+            <div class="p-2.5 rounded-xl bg-white border border-gulab-100">
+              <div class="flex justify-between text-[11px] text-slateink-600 mb-0.5">
+                <span class="font-bold text-gulab-900">${escapeHTML(c.author)}</span>
+                <span>${escapeHTML(formatDateGroup(c.createdAt))} • ${escapeHTML(c.time)}</span>
+              </div>
+              <div class="text-gulab-900">${escapeHTML(c.text)}</div>
+              <div class="text-[10px] text-emerald-800 mt-1">Reviewed by: ${escapeHTML((c.reviewedBy || []).join(', ') || 'No one yet')}</div>
+            </div>
+          `).join('')
+        : '<div class="text-center py-6 text-slateink-600">No daily chat messages to review yet.</div>';
+
+      document.getElementById('review-feedback').textContent = '';
+      openModal('review-chat-modal');
+    });
+
+    function triggerDownload(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('copy-review-btn').addEventListener('click', () => {
+      const text = buildReviewSummaryText();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      document.getElementById('review-feedback').textContent = 'Copied!';
+    });
+
+    document.getElementById('download-txt-btn').addEventListener('click', () => {
+      triggerDownload('10th-excellent-students-chat-review.txt', buildReviewSummaryText(), 'text/plain;charset=utf-8');
+    });
+
+    document.getElementById('download-json-btn').addEventListener('click', () => {
+      triggerDownload('10th-excellent-students-chat-review.json', JSON.stringify({
+        brand: '10th Excellent students',
+        exportedAt: new Date().toISOString(),
+        messages: state.chats
+      }, null, 2), 'application/json');
+    });
+
+    // Full Backup Export / Import
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      triggerDownload('10th-excellent-students-backup.json', JSON.stringify({
+        brand: '10th Excellent students',
+        exportedAt: new Date().toISOString(),
+        ...state
+      }, null, 2), 'application/json');
+    });
+
+    document.getElementById('import-json-input').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        state = {
+          profile: { ...EMPTY_STATE.profile, ...(parsed.profile || {}) },
+          media: Array.isArray(parsed.media) ? parsed.media : [],
+          memories: Array.isArray(parsed.memories) ? parsed.memories : [],
+          chats: Array.isArray(parsed.chats) ? parsed.chats : []
+        };
+        saveState();
+        renderAll();
+      } catch {
+        console.warn('Invalid JSON backup file.');
+      }
+      e.target.value = '';
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
